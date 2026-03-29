@@ -1,0 +1,685 @@
+
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Lớp Học Vui Vẻ | Kết nối học trò</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Roboto', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef7ff 0%, #e0f0fa 100%);
+            padding: 1.5rem 1rem 3rem;
+            min-height: 100vh;
+        }
+
+        /* Container chính */
+        .app-container {
+            max-width: 780px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 20, 30, 0.1);
+            overflow: hidden;
+            padding: 1.2rem 1.2rem 2rem;
+            transition: all 0.2s;
+        }
+
+        /* Header đáng yêu */
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .header h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #1f6e43, #2b8c5e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .header h1::before {
+            content: "📘";
+            font-size: 1.9rem;
+            background: none;
+            -webkit-background-clip: unset;
+            color: #2a7f4b;
+        }
+        .sub {
+            color: #4b6a5c;
+            font-weight: 500;
+            background: #eef3ec;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            margin-top: 8px;
+        }
+
+        /* Form đăng bài */
+        .post-form {
+            background: white;
+            border-radius: 1.8rem;
+            padding: 1.3rem 1.3rem 1.5rem;
+            box-shadow: 0 8px 18px rgba(0, 32, 32, 0.08);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(70, 150, 110, 0.2);
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            color: #1f543e;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .form-group label i {
+            font-style: normal;
+            font-size: 1.1rem;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid #d4e2dc;
+            border-radius: 1.2rem;
+            font-size: 0.95rem;
+            background: #fefef9;
+            transition: all 0.2s;
+            outline: none;
+            font-family: inherit;
+        }
+        input:focus, textarea:focus {
+            border-color: #2b8c5e;
+            box-shadow: 0 0 0 3px rgba(43, 140, 94, 0.2);
+            background: white;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+        .btn-post {
+            background: linear-gradient(95deg, #1f6e43, #2e9b68);
+            border: none;
+            padding: 12px 20px;
+            width: 100%;
+            border-radius: 2rem;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+        }
+        .btn-post:hover {
+            transform: scale(0.98);
+            background: linear-gradient(95deg, #175c3a, #248a5a);
+            box-shadow: 0 5px 12px rgba(32, 94, 62, 0.2);
+        }
+
+        /* Feed header */
+        .feed-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin: 1rem 0 1.2rem 0.2rem;
+            flex-wrap: wrap;
+        }
+        .feed-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a4d3a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .feed-count {
+            background: #dff1e9;
+            border-radius: 40px;
+            padding: 0.2rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1f6e43;
+        }
+
+        /* Dòng thời gian (danh sách bài đăng) */
+        .feed-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+        }
+        .post-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.3rem 1rem;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.05);
+            transition: 0.15s linear;
+            border: 1px solid #e0f0e8;
+        }
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 0.6rem;
+        }
+        .post-author {
+            font-weight: 800;
+            font-size: 1.1rem;
+            background: #eefaf4;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #1e5a40;
+        }
+        .post-time {
+            font-size: 0.7rem;
+            color: #7c9a8c;
+            background: #f3f9f5;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+        }
+        .post-content {
+            font-size: 1rem;
+            line-height: 1.45;
+            color: #1f2e2a;
+            background: #fefef5;
+            padding: 0.8rem 0.5rem;
+            border-radius: 1rem;
+            margin: 0.6rem 0 0.8rem;
+            word-break: break-word;
+            white-space: pre-wrap;
+        }
+        /* hành động thả tim + bình luận */
+        .action-bar {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            border-top: 1px solid #e9f0ec;
+            padding-top: 0.7rem;
+            margin-top: 0.2rem;
+            flex-wrap: wrap;
+        }
+        .like-btn {
+            background: none;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 40px;
+            transition: 0.2s;
+            background: #f6fbf8;
+            color: #5c7c6e;
+        }
+        .like-btn.liked {
+            color: #e34234;
+            background: #ffece8;
+        }
+        .like-count {
+            font-weight: 600;
+        }
+        .comment-toggle-btn {
+            background: none;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 40px;
+            background: #f6fbf8;
+            color: #2f6b4f;
+        }
+        /* khu vực bình luận */
+        .comment-section {
+            margin-top: 0.8rem;
+            padding-top: 0.5rem;
+            border-top: 1px dashed #cde2d8;
+        }
+        .comment-list {
+            max-height: 180px;
+            overflow-y: auto;
+            margin-bottom: 8px;
+            padding-right: 4px;
+        }
+        .comment-item {
+            background: #f8fefb;
+            border-radius: 1rem;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            display: flex;
+            gap: 8px;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+        .comment-name {
+            font-weight: 700;
+            color: #206544;
+            background: #e1f3ea;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+        }
+        .comment-text {
+            color: #2c4a3c;
+            word-break: break-word;
+            flex: 1;
+        }
+        .comment-input-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 6px;
+            align-items: center;
+        }
+        .comment-input {
+            flex: 1;
+            padding: 8px 14px;
+            border-radius: 2rem;
+            border: 1px solid #cbdcd2;
+            font-size: 0.8rem;
+            background: white;
+        }
+        .comment-submit {
+            background: #2b8c5e;
+            border: none;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .comment-submit:hover {
+            background: #1f6e43;
+        }
+        .empty-feed {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            background: #fafef9;
+            border-radius: 2rem;
+            color: #679f87;
+            font-weight: 500;
+        }
+
+        /* responsive */
+        @media (max-width: 550px) {
+            .app-container {
+                padding: 1rem;
+            }
+            .post-card {
+                padding: 1rem;
+            }
+            .action-bar {
+                gap: 0.6rem;
+            }
+        }
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            color: #6f9a86;
+        }
+        button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="header">
+        <h1>Lớp Học Kết Nối</h1>
+        <div class="sub">💬 Nơi học trò chia sẻ, yêu thương & bình luận</div>
+    </div>
+
+    <!-- Khu vực đăng bài -->
+    <div class="post-form">
+        <div class="form-group">
+            <label><i>🧑‍🎓</i> Tên của bạn</label>
+            <input type="text" id="authorName" placeholder="VD: Minh Anh, Tuấn Kiệt, Cô giáo..." autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label><i>📝</i> Nội dung chia sẻ</label>
+            <textarea id="postContent" placeholder="Hôm nay mình muốn nói điều gì? 📖✨"></textarea>
+        </div>
+        <button class="btn-post" id="publishBtn">📢 Đăng bài +</button>
+    </div>
+
+    <!-- Feed header -->
+    <div class="feed-header">
+        <h2>📰 Dòng thời gian</h2>
+        <span class="feed-count" id="postCount">0 bài</span>
+    </div>
+
+    <!-- Danh sách bài viết -->
+    <div id="feedContainer" class="feed-list">
+        <!-- dynamic posts will appear here -->
+    </div>
+    <footer>💖 Thả tim + bình luận ngay bên dưới • Dữ liệu được lưu trong trình duyệt</footer>
+</div>
+
+<script>
+    // ---------- DỮ LIỆU MẪU & LOCALSTORAGE ----------
+    let posts = [];  // mỗi post: { id, author, content, timestamp, likes, comments: [{name, text}] }
+
+    // key lưu trữ
+    const STORAGE_KEY = "classConnect_feed";
+
+    // Hàm lưu xuống localStorage
+    function saveToLocal() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+    }
+
+    // Hàm tải dữ liệu ban đầu
+    function loadFromLocal() {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+            try {
+                const parsed = JSON.parse(stored);
+                if (Array.isArray(parsed)) {
+                    posts = parsed;
+                    // đảm bảo mỗi post có trường comments và likes (dữ liệu cũ có thể thiếu)
+                    posts.forEach(post => {
+                        if (post.likes === undefined) post.likes = 0;
+                        if (!Array.isArray(post.comments)) post.comments = [];
+                        // Đảm bảo mỗi comment có name và text
+                        post.comments = post.comments.map(c => ({ name: c.name || "bạn", text: c.text }));
+                    });
+                    return;
+                }
+            } catch(e) { console.warn(e); }
+        }
+        // Dữ liệu demo thân thiện
+        posts = [
+            {
+                id: Date.now() + 1,
+                author: "Cô Lan Hương",
+                content: "Chào cả lớp! Chúc các em tuần học mới tràn đầy năng lượng 🌻 Hãy chia sẻ những điều tích cực nhé!",
+                timestamp: new Date(Date.now() - 86400000).toLocaleString('vi-VN'),
+                rawTime: Date.now() - 86400000,
+                likes: 5,
+                comments: [
+                    { name: "Bảo Ngọc", text: "Dạ em cảm ơn cô ạ! 💕" },
+                    { name: "Minh Khôi", text: "Chúng em yêu cô!" }
+                ]
+            },
+            {
+                id: Date.now() + 2,
+                author: "Tuấn Anh",
+                content: "Bạn nào có đề cương môn toán không? Mình mất file rồi 😢",
+                timestamp: new Date(Date.now() - 172800000).toLocaleString('vi-VN'),
+                rawTime: Date.now() - 172800000,
+                likes: 2,
+                comments: [
+                    { name: "Hà My", text: "Mình gửi riêng cho bạn nhé, check tin nhắn!" }
+                ]
+            }
+        ];
+        // chuẩn hóa timestamp hiển thị
+        posts.forEach(p => {
+            if (!p.timestamp || p.rawTime) {
+                if(p.rawTime) p.timestamp = new Date(p.rawTime).toLocaleString('vi-VN');
+                else p.timestamp = new Date().toLocaleString('vi-VN');
+            }
+            if (p.likes === undefined) p.likes = 0;
+            if (!Array.isArray(p.comments)) p.comments = [];
+        });
+        saveToLocal();
+    }
+
+    // Hàm render lại toàn bộ feed (theo thứ tự mới nhất lên đầu)
+    function renderFeed() {
+        const container = document.getElementById('feedContainer');
+        const postCountSpan = document.getElementById('postCount');
+        if (!container) return;
+
+        // Sắp xếp: mới nhất lên đầu (dựa trên rawTime hoặc timestamp)
+        const sortedPosts = [...posts].sort((a,b) => {
+            let timeA = a.rawTime ? a.rawTime : (a.timestamp ? new Date(a.timestamp).getTime() : 0);
+            let timeB = b.rawTime ? b.rawTime : (b.timestamp ? new Date(b.timestamp).getTime() : 0);
+            return timeB - timeA;
+        });
+
+        if (sortedPosts.length === 0) {
+            container.innerHTML = `<div class="empty-feed">🌸 Chưa có bài viết nào. Hãy là người đầu tiên chia sẻ nhé! 🌸</div>`;
+            postCountSpan.innerText = `0 bài`;
+            return;
+        }
+
+        postCountSpan.innerText = `${sortedPosts.length} bài`;
+        let feedHTML = '';
+        sortedPosts.forEach(post => {
+            // hiển thị thời gian
+            const displayTime = post.timestamp || (post.rawTime ? new Date(post.rawTime).toLocaleString('vi-VN') : "Vừa xong");
+            // kiểm tra trạng thái like (không lưu per-user, nhưng giả lập nhưng dùng biến liked trên giao diện? Dùng data attribute để biết user đã thích chưa? Ở đây ta không lưu từng user, nhưng để tương tác mượt: mỗi lần like chỉ tăng giảm bình thường, không cần trạng thái user phức tạp. Thêm class liked để đổi màu tạm thời? Tốt nhất mỗi like button hiển thị trạng thái dựa trên? Do không có login, ta sẽ cho phép like/unlike tức thời và cập nhật số like (không lưu trạng thái riêng user). Nhưng người dùng có thể bấm nhiều lần. Vẫn là tương tác cơ bản ổn.
+            // Tạo id riêng cho từng post
+            const likeBtnId = `likeBtn_${post.id}`;
+            const commentSectionId = `commentSec_${post.id}`;
+            // render comments
+            let commentsHtml = '';
+            if (post.comments && post.comments.length) {
+                commentsHtml = `<div class="comment-list">`;
+                post.comments.forEach(comment => {
+                    commentsHtml += `
+                        <div class="comment-item">
+                            <span class="comment-name">${escapeHtml(comment.name)}</span>
+                            <span class="comment-text">${escapeHtml(comment.text)}</span>
+                        </div>
+                    `;
+                });
+                commentsHtml += `</div>`;
+            } else {
+                commentsHtml = `<div class="comment-list"><div style="color:#9bbfae; font-size:0.75rem; padding:4px 0;">✨ Chưa có bình luận. Hãy để lại phản hồi nhé!</div></div>`;
+            }
+
+            feedHTML += `
+                <div class="post-card" data-post-id="${post.id}">
+                    <div class="post-header">
+                        <span class="post-author">👤 ${escapeHtml(post.author)}</span>
+                        <span class="post-time">🕒 ${escapeHtml(displayTime)}</span>
+                    </div>
+                    <div class="post-content">${escapeHtml(post.content).replace(/\n/g, '<br>')}</div>
+                    <div class="action-bar">
+                        <button class="like-btn" data-id="${post.id}" data-likes="${post.likes || 0}">
+                            ❤️ <span class="like-count" id="likeCount_${post.id}">${post.likes || 0}</span> <span>Thích</span>
+                        </button>
+                        <button class="comment-toggle-btn" data-target="${commentSectionId}" data-postid="${post.id}">
+                            💬 Phản hồi (${post.comments ? post.comments.length : 0})
+                        </button>
+                    </div>
+                    <div id="${commentSectionId}" class="comment-section" style="display: none;">
+                        ${commentsHtml}
+                        <div class="comment-input-group">
+                            <input type="text" class="comment-input" placeholder="Tên bạn..." id="commentName_${post.id}" value="Học trò">
+                            <input type="text" class="comment-input" placeholder="Viết bình luận..." id="commentText_${post.id}">
+                            <button class="comment-submit" data-postid="${post.id}">Gửi 💬</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = feedHTML;
+
+        // Gắn sự kiện cho các nút like sau khi render
+        document.querySelectorAll('.like-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const postId = Number(btn.getAttribute('data-id'));
+                const postIndex = posts.findIndex(p => p.id === postId);
+                if (postIndex !== -1) {
+                    // Tăng/giảm like? Ở đây để đơn giản và thân thiện, mỗi lần bấm tăng 1 (không giới hạn), nhưng trải nghiệm mượt.
+                    // Tuy nhiên học sinh có thể spam, nhưng đây là demo lớp học, không cần quá phức tạp. Có thể cho phép like/unlike nhưng không lưu trạng thái riêng.
+                    // Nhưng để tránh nhầm, mỗi lần bấm sẽ tăng like 1 đơn vị (không giới hạn) -> có thể tạo cảm giác vui. Nhưng để chuẩn chỉ hơn, ta làm toggle cơ bản không cần lưu user,
+                    // hoặc chỉ tăng, nhưng tốt nhất nên để người dùng có thể thích nhiều lần? Hơi kỳ. Cải tiến: mỗi like chỉ tăng 1 lần duy nhất cho mỗi lần bấm, không undo. Nhưng không chuyên. Vậy làm kiểu: mỗi click tăng 1, không giới hạn -> hơi lạ. 
+                    // Để ứng dụng lớp học thân thiện: cho phép like/unlike (toggle) nhưng vì không lưu danh tính, ta dùng một biến tạm trên post để lưu trạng thái liked (boolean) cho phiên hiện tại? Nhưng nếu reload thì mất. Vậy để mỗi lần bấm, thay vì tăng/giảm, ta cho like/unlike dựa trên việc check một flag tạm trong session? 
+                    // Giải pháp tốt: sử dụng localStorage để lưu trạng thái likes và cả like của user? Không cần phức tạp. Dùng cách: mỗi post có mảng likesBy (không cần). Đơn giản: khi nhấn nút like, tăng likes lên 1 và cập nhật giao diện, nhưng không giới hạn -> vui vẻ.
+                    // Nhưng đôi khi học sinh bấm nhiều quá. Để hay hơn: Mỗi người dùng chỉ có thể like 1 lần trong phiên? dùng localStorage cho từng post đã like? Hơi rườm. Vì yêu cầu cơ bản, tôi sẽ làm: mỗi lần bấm tăng 1, KHÔNG giới hạn, nhưng thêm thông báo nhẹ là "cảm xúc". Nhưng đúng tinh thần thả tim. 
+                    // Nhưng để đẹp, mình sẽ làm mỗi post chỉ tăng khi bấm và không giảm (tích cực) và có thể bấm nhiều, nhưng sẽ hiển thị số like thực. Nhưng để không bị spam vô tội vạ, mình sẽ thêm debounce cơ bản? không cần.
+                    // Thay vào đó, tạo toggle: nếu chưa like trong phiên thì tăng, nếu đã like rồi thì giảm (dùng một Set tạm). Đó là trải nghiệm tốt nhất. Dùng Set lưu id các post đã like trong session.
+                    if (!window.likedPostsSet) window.likedPostsSet = new Set();
+                    const postIdNum = post.id;
+                    if (window.likedPostsSet.has(postIdNum)) {
+                        // unlike
+                        posts[postIndex].likes = Math.max(0, (posts[postIndex].likes || 0) - 1);
+                        window.likedPostsSet.delete(postIdNum);
+                    } else {
+                        // like
+                        posts[postIndex].likes = (posts[postIndex].likes || 0) + 1;
+                        window.likedPostsSet.add(postIdNum);
+                    }
+                    // cập nhật lại localStorage và render lại feed (giữ nguyên thứ tự)
+                    saveToLocal();
+                    renderFeed();   // re-render để cập nhật số like và trạng thái like button style?
+                    // Sau re-render, ta cần giữ lại trạng thái likedPostsSet để hiển thị style button liked.
+                    // Nhưng render lại sẽ mất style tạm thời nhưng set vẫn tồn tại. Tuy nhiên như vậy sẽ không làm nổi bật nút liked. Ta sẽ thêm class liked cho like-btn dựa trên Set sau render.
+                    setTimeout(() => {
+                        document.querySelectorAll('.like-btn').forEach(btn => {
+                            const pid = Number(btn.getAttribute('data-id'));
+                            if (window.likedPostsSet && window.likedPostsSet.has(pid)) {
+                                btn.classList.add('liked');
+                            } else {
+                                btn.classList.remove('liked');
+                            }
+                        });
+                    }, 0);
+                }
+            });
+        });
+
+        // Sự kiện mở/đóng khu vực bình luận
+        document.querySelectorAll('.comment-toggle-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const targetId = btn.getAttribute('data-target');
+                const commentSection = document.getElementById(targetId);
+                if (commentSection) {
+                    const isVisible = commentSection.style.display === 'block';
+                    commentSection.style.display = isVisible ? 'none' : 'block';
+                }
+            });
+        });
+
+        // Sự kiện gửi bình luận
+        document.querySelectorAll('.comment-submit').forEach(subBtn => {
+            subBtn.addEventListener('click', (e) => {
+                const postId = Number(subBtn.getAttribute('data-postid'));
+                const postIndex = posts.findIndex(p => p.id === postId);
+                if (postIndex === -1) return;
+                const nameInput = document.getElementById(`commentName_${postId}`);
+                const textInput = document.getElementById(`commentText_${postId}`);
+                let commentName = nameInput ? nameInput.value.trim() : "Học trò";
+                const commentText = textInput ? textInput.value.trim() : "";
+                if (commentText === "") {
+                    alert("Hãy nhập nội dung bình luận nhé!");
+                    return;
+                }
+                if (commentName === "") commentName = "Học trò";
+                // thêm bình luận mới
+                if (!posts[postIndex].comments) posts[postIndex].comments = [];
+                posts[postIndex].comments.push({ name: commentName, text: commentText });
+                // reset ô input text
+                if (textInput) textInput.value = "";
+                // lưu và render lại feed
+                saveToLocal();
+                renderFeed();
+                // tự động mở lại khu vực bình luận của post vừa comment
+                setTimeout(() => {
+                    const targetSection = document.getElementById(`commentSec_${postId}`);
+                    if (targetSection) targetSection.style.display = 'block';
+                }, 50);
+            });
+        });
+    }
+
+    // hàm tiện ích escapeHtml tránh XSS
+    function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // Thêm bài đăng mới
+    function addNewPost() {
+        const authorInput = document.getElementById('authorName');
+        const contentTextarea = document.getElementById('postContent');
+        let author = authorInput.value.trim();
+        let content = contentTextarea.value.trim();
+
+        if (author === "") {
+            alert("Vui lòng nhập tên của bạn 🧑‍🎓");
+            return;
+        }
+        if (content === "") {
+            alert("Hãy viết nội dung chia sẻ nào đó 📝");
+            return;
+        }
+        // giới hạn độ dài cho đẹp
+        if (author.length > 30) author = author.slice(0,30);
+        if (content.length > 800) content = content.slice(0,800);
+        
+        const newPost = {
+            id: Date.now(),
+            author: author,
+            content: content,
+            timestamp: new Date().toLocaleString('vi-VN'),
+            rawTime: Date.now(),
+            likes: 0,
+            comments: []
+        };
+        posts.unshift(newPost); // thêm vào đầu mảng (sau khi render sẽ sort, nhưng unshift + sort khi render sẽ mới nhất lên đầu)
+        saveToLocal();
+        // reset form
+        authorInput.value = "";
+        contentTextarea.value = "";
+        renderFeed();
+        // cuộn lên đầu feed nhẹ nhàng
+        window.scrollTo({ top: document.querySelector('.feed-header')?.offsetTop - 20, behavior: 'smooth' });
+    }
+
+    // Khởi tạo và đăng ký sự kiện
+    function init() {
+        loadFromLocal();
+        renderFeed();
+        const publishBtn = document.getElementById('publishBtn');
+        if (publishBtn) publishBtn.addEventListener('click', addNewPost);
+        // thêm hỗ trợ enter? không cần thiết
+    }
+
+    init();
+</script>
+</body>
+</html>
+```
